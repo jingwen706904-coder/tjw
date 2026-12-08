@@ -1,5 +1,7 @@
 # 知识蒸馏仓库
 
+[按研究内容浏览融合知识库](06-research/knowledge-fusion/README.md) · [融合与分类决定](06-research/knowledge-fusion/分类决定.md)
+
 [研究总入口：按来源、对象和研究问题浏览](06-research/README.md) · [本次整合说明](06-research/CHANGELOG.md)
 
 [打开交互知识图谱](https://jingwen706904-coder.github.io/tjw/knowledge-graph/) · [图谱使用说明](knowledge-graph/README.md)

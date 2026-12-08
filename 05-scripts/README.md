@@ -1,5 +1,7 @@
 # 核对脚本
 
+[生成内容融合索引](build_fusion_index.py)：读取知识图谱快照生成待核对结果；使用方式见[融合说明](../06-research/knowledge-fusion/融合说明.md)。
+
 - [全仓库核对](verify_repository.py)检查 Art Deco 批次的卡片、证据、图像和站内链接。
 - [设计史第一步核对](verify_design_history_types.py)复核四套类型注册表及 16 份来源文件。
 - [设计史第二步核对](validate_design_history_candidates.py)复核候选、关系线索、图片观测、边界记录和规则来源。
