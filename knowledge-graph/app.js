@@ -16,12 +16,52 @@
   let data, byId, children, simulation, nodes = [], relations = [], positionCache = new Map();
   let expanded = new Set(['root']), limits = new Map(), required = new Map();
   let selected = 'root', highlighted = null, width = 800, height = 700, searchTimer;
+  let followedId = null;
 
-  const zoom = d3.zoom().scaleExtent([0.0001, 10000]).on('zoom', event => {
+  const zoom = d3.zoom().scaleExtent([0.0001, 10000]).clickDistance(3).on('start.follow', event => {
+    if (event.sourceEvent) releaseCamera();
+  }).on('zoom', event => {
     viewport.attr('transform', event.transform);
     $('zoom-level').textContent = `${Math.round(event.transform.k * 100)}%`;
   });
-  svg.call(zoom).on('dblclick.zoom', null);
+  svg.call(zoom).on('dblclick.zoom', null).on('click.follow', event => {
+    if (!nodes.length || event.defaultPrevented || event.target.closest('.node')) return;
+    const view = d3.zoomTransform(svg.node());
+    const [x,y] = view.invert(d3.pointer(event, svg.node()));
+    follow({x,y});
+  });
+
+  function releaseCamera() {
+    svg.interrupt('follow').interrupt();
+    simulation?.on('tick.follow', null);
+    followedId = null;
+  }
+  function follow(target, targetScale) {
+    releaseCamera();
+    followedId = target.id ?? null;
+    const start = d3.zoomTransform(svg.node());
+    const [fromX, fromY] = start.invert([width / 2, height / 2]);
+    const scale = d3.interpolateNumber(start.k, targetScale ?? Math.max(start.k, Math.min(1.8, Math.max(1.2, start.k * 1.22))));
+    function frame(t) {
+      // Read live positions while the force layout settles around the selected branch.
+      const x = fromX + (target.x - fromX) * t;
+      const y = fromY + (target.y - fromY) * t;
+      svg.call(zoom.transform, d3.zoomIdentity.translate(width / 2, height / 2).scale(scale(t)).translate(-x, -y));
+    }
+    function track() {
+      if (target.id) simulation.on('tick.follow', () => frame(1));
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(1); track(); }
+    else svg.transition('follow').duration(460).tween('camera', () => frame).on('end', track);
+  }
+  function followNode(id) {
+    const target = nodes.find(n => n.id === id);
+    if (!target) return;
+    follow(target);
+    const stage = $('graph-stage'), bounds = stage.getBoundingClientRect();
+    const center = bounds.top + bounds.height / 2;
+    if (center < 0 || center > innerHeight) stage.scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  }
 
   function color(id) { return COLORS[id] || '#a18ed8'; }
   function sourceUrl(path) { return path ? `${REPO}/blob/${data.commit}/${path.split('/').map(encodeURIComponent).join('/')}` : REPO; }
@@ -113,7 +153,7 @@
     selection.attr('class', d => `node ${d.id === 'root' ? 'is-root' : ''} ${d.radius < 35 ? 'small' : ''} ${d.id === highlighted ? 'is-highlight' : ''}`)
       .attr('aria-label', d => `${d.label}${d.expandable ? (expanded.has(d.id) ? '，点击折叠' : '，点击展开') : ''}`)
       .attr('aria-expanded', d => d.expandable ? String(expanded.has(d.id)) : null)
-      .on('click', (event,d) => { event.stopPropagation(); selectNode(d, true); })
+      .on('click', (event,d) => { event.stopPropagation(); if (!event.defaultPrevented) selectNode(d, true); })
       .on('keydown', (event,d) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectNode(d, true); } });
     selection.select('circle.highlight-ring').attr('r', d => d.radius + 7);
     selection.select('circle.node-shadow').attr('r', d => d.radius + 9).attr('fill', d => color(d.group)).attr('opacity', d => d.kind === 'module' || d.id === 'root' ? .08 : .03);
@@ -125,7 +165,8 @@
     selection.select('text.node-sub').attr('y', d => d.id === 'root' ? 25 : d.radius >= 35 ? 16 : d.radius >= 24 ? 14 : 12)
       .text(d => d.kind === 'more' ? '+' : countChildren(d.id) ? `${countChildren(d.id)} 项 ${expanded.has(d.id) ? '−' : '+'}` : '');
     selection.select('title').text(d => d.label);
-    selection.call(d3.drag().on('start', (event,d) => {
+    selection.call(d3.drag().clickDistance(3).on('start', (event,d) => {
+      releaseCamera();
       if (!event.active) simulation.alphaTarget(.18).restart(); d.fx=d.x; d.fy=d.y;
     }).on('drag', (event,d) => { d.fx=event.x; d.fy=event.y; }).on('end', (event,d) => {
       if (!event.active) simulation.alphaTarget(0); d.fx=null; d.fy=null;
@@ -173,22 +214,26 @@
     if(node.expandable){const button=document.createElement('button');button.type='button';button.textContent=expanded.has(node.id)?'收起下级':'展开下级';button.addEventListener('click',()=>selectNode(node,true));links.appendChild(button);}
   }
   function selectNode(node, toggle) {
-    if(node.kind==='more'){limits.set(node.parent,(limits.get(node.parent)||PAGE_SIZE)+PAGE_SIZE);update();return;}
+    if(node.kind==='more'){
+      const previous = new Set(nodes.map(n=>n.id));
+      limits.set(node.parent,(limits.get(node.parent)||PAGE_SIZE)+PAGE_SIZE);
+      update();
+      const next = nodes.find(n=>n.parent===node.parent && !previous.has(n.id));
+      followNode(next?.id ?? node.parent);
+      return;
+    }
     selected=node.id;highlighted=null;
-    if(toggle && node.expandable){if(expanded.has(node.id)) expanded.delete(node.id);else expanded.add(node.id);update();setTimeout(fitGraph,650);}
+    if(toggle && node.expandable){if(expanded.has(node.id)) expanded.delete(node.id);else expanded.add(node.id);update();}
     else nodeLayer.selectAll('.node').classed('is-highlight',false);
     showDetail(node);
+    followNode(node.id);
   }
   function focusNode(id, highlight = true) {
     const target=byId.get(id);if(!target)return;
     let cur=target;
     while(cur?.parent){expanded.add(cur.parent);if(!required.has(cur.parent))required.set(cur.parent,new Set());required.get(cur.parent).add(cur.id);cur=byId.get(cur.parent);}
     selected=id;highlighted=highlight?id:null;update();showDetail(target);
-    setTimeout(()=>{
-      const node=nodes.find(n=>n.id===id);if(!node)return;
-      const k=Math.min(1.35,Math.max(.8,d3.zoomTransform(svg.node()).k));
-      svg.transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(width/2-k*node.x,height/2-k*node.y).scale(k));
-    },350);
+    followNode(id);
   }
   function renderModuleList(){
     const holder=$('module-list');holder.replaceChildren();
@@ -223,10 +268,16 @@
     $('world-total').textContent='37 章';$('book-total').textContent=`${d.stats.book_cards} 卡`;$('paper-total').textContent=`${d.stats.papers} 篇`;
     $('sync-label').textContent='GitHub 资料快照';$('snapshot-info').textContent=`资料版本 ${d.commit.slice(0,7)} · 来源 ${d.source_commit.slice(0,7)}`;
     renderModuleList();setupSearch();update();
-    $('reset').addEventListener('click',()=>{expanded=new Set(['root']);limits=new Map();required=new Map();highlighted=null;selected='root';$('search').value='';$('search-results').hidden=true;positionCache.clear();update();svg.transition().duration(650).call(zoom.transform,d3.zoomIdentity);showDetail(byId.get('root'));});
-    $('zoom-in').addEventListener('click',()=>svg.transition().duration(250).call(zoom.scaleBy,1.25));$('zoom-out').addEventListener('click',()=>svg.transition().duration(250).call(zoom.scaleBy,.8));
-    $('fit').addEventListener('click',fitGraph);
-    let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{measure();update();},180);});
+    $('reset').addEventListener('click',()=>{releaseCamera();expanded=new Set(['root']);limits=new Map();required=new Map();highlighted=null;selected='root';$('search').value='';$('search-results').hidden=true;positionCache.clear();update();svg.transition().duration(650).call(zoom.transform,d3.zoomIdentity);showDetail(byId.get('root'));});
+    for(const [control,factor] of [['zoom-in',1.25],['zoom-out',.8]]) {
+      $(control).addEventListener('click',()=>{releaseCamera();svg.transition().duration(250).call(zoom.scaleBy,factor);});
+    }
+    $('fit').addEventListener('click',()=>{releaseCamera();fitGraph();});
+    let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{
+      measure();update();
+      const target=nodes.find(n=>n.id===followedId);
+      if(target) follow(target,d3.zoomTransform(svg.node()).k);
+    },180);});
   }
   const read = url => fetch(url).then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r;});
   read('./data/manifest.json?v=content-v1').then(r=>r.json()).then(manifest=>Promise.all(manifest.parts.map(part=>read(`./data/${part}?v=content-v1`).then(r=>r.arrayBuffer())))).then(parts=>{if(!window.DecompressionStream)throw new Error('请使用新版 Chrome、Edge、Safari 或 Firefox');return new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).json();}).then(init).catch(error=>{$('loading').hidden=true;$('sync-label').textContent='资料加载失败';const box=$('graph-error');box.hidden=false;box.textContent=`无法加载知识库数据（${error.message}）。请通过网站地址或本地服务器打开。`;console.error(error);});
