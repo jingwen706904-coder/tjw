@@ -4,7 +4,7 @@
 
 [研究总入口：按来源、对象和研究问题浏览](06-research/README.md) · [本次整合说明](06-research/CHANGELOG.md)
 
-[打开交互知识图谱](https://jingwen706904-coder.github.io/tjw/knowledge-graph/) · [图谱使用说明](knowledge-graph/README.md)
+[打开新版知识星图](https://jingwen706904-coder.github.io/tjw/knowledge-graph/) · [打开关系辨析图谱](https://jingwen706904-coder.github.io/tjw/knowledge-graph/relations/) · [图谱使用说明](knowledge-graph/README.md)
 
 本库收录 **20 篇 Art Deco 研究文献**、**《装饰艺术运动》（高兵强等，2012）**、**《世界设计史》（I、II 两卷，37 章）**及**16篇设计史文献**。前两批合计161张知识卡和161份证据表；《世界设计史》按其批次口径记录37章、729小节及候选与审查成果。16篇设计史文献的对象、主张和关系目前保留候选状态。
 
