@@ -64,6 +64,11 @@
   }
 
   function color(id) { return COLORS[id] || '#a18ed8'; }
+  function circleFill(node) {
+    if (node.depth < 2) return `url(#grad-${node.group})`;
+    if (node.kind === 'more' || node.depth >= 4) return '#fff';
+    return d3.interpolateRgb('#fff', color(node.group))(node.depth === 2 ? .13 : .38);
+  }
   function sourceUrl(path) { return path ? `${REPO}/blob/${data.commit}/${path.split('/').map(encodeURIComponent).join('/')}` : REPO; }
   function safeText(value) { return String(value ?? ''); }
   function prettyStatus(status) {
@@ -143,6 +148,10 @@
         g.append('circle').attr('class','highlight-ring');
         g.append('circle').attr('class','node-shadow');
         g.append('circle').attr('class','main-circle');
+        g.filter(d => d.depth === 2 && d.kind !== 'more').append('circle')
+          .attr('class','category-inner-ring').attr('r',d => d.radius - 4.5)
+          .attr('fill','none').attr('stroke',d => color(d.group)).attr('stroke-width',1)
+          .attr('pointer-events','none').attr('aria-hidden','true');
         g.append('circle').attr('class','root-inner');
         g.append('text').attr('class','node-label');
         g.append('text').attr('class','node-sub');
@@ -157,8 +166,10 @@
       .on('keydown', (event,d) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectNode(d, true); } });
     selection.select('circle.highlight-ring').attr('r', d => d.radius + 7);
     selection.select('circle.node-shadow').attr('r', d => d.radius + 9).attr('fill', d => color(d.group)).attr('opacity', d => d.kind === 'module' || d.id === 'root' ? .08 : .03);
-    selection.select('circle.main-circle').attr('r', d => d.radius).attr('fill', d => d.kind === 'more' ? '#fff' : d.radius >= 35 ? `url(#grad-${d.group})` : '#fff')
-      .attr('stroke', d => d.radius < 35 ? color(d.group) : '#ffffffb3').attr('stroke-width', d => d.radius < 35 ? 3 : 1.5)
+    selection.select('circle.main-circle').attr('r', d => d.radius).attr('fill', circleFill)
+      .attr('stroke', d => d.radius < 35 ? color(d.group) : '#ffffffb3')
+      .attr('stroke-width', d => d.kind === 'more' || d.depth === 2 ? 3 : d.depth >= 4 ? 1.8 : 1.5)
+      .attr('stroke-dasharray', d => d.depth >= 4 && d.kind !== 'more' ? '3.5 2.5' : null)
       .attr('filter', d => d.radius >= 35 ? 'url(#node-glow)' : null);
     selection.select('circle.root-inner').attr('r',d=>d.id==='root'?39:0).attr('fill','#fff').attr('pointer-events','none');
     selection.each(segmentLines);
