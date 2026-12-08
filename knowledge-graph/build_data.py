@@ -176,7 +176,7 @@ def main():
                       "book_cards": sum(r["group"] == "book" and r["kind"] == "card" for r in nodes),
                       "paper_candidates": len(candidate_rows), "paper_claims": len(claim_rows), "paper_relations": len(relation_rows)}}
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
-    data_dir = ROOT / "data"
+    data_dir = Path(os.environ.get("KNOWLEDGE_DATA_DIR", str(ROOT / "source-snapshot")))
     data_dir.mkdir(exist_ok=True)
     for pattern in ("part-[0-9][0-9][0-9].txt", "part-[0-9][0-9][0-9].bin"):
         for old in data_dir.glob(pattern):
