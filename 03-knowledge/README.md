@@ -1,5 +1,7 @@
 # 知识库
 
+[跨来源研究总入口](../06-research/README.md) · [跨来源同名待审线索](../06-research/CROSS-SOURCE-CANDIDATES.md)
+
 [论文卡片索引](../README.md#按类型浏览知识卡) · [书批次卡片索引](../batches/book-2012/03-knowledge/UNIT-INDEX.md) · [同一对象对照](../batches/README.md#同一对象对照)
 
 | 类型 | 20 篇研究文献 | 《装饰艺术运动》（2012） |

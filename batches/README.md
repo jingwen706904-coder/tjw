@@ -1,12 +1,13 @@
 # 批次
 
-本仓库按**来源批次**归档。Art Deco 研究文献和书批次共用 KDS-15 类型规则，设计史文献已有来源登记和第一步类型适配。
+本仓库按**来源批次**保存资料，并通过 [研究总入口](../06-research/README.md) 跨批次浏览。各批次的证据、状态与校验口径各自保留。
 
-| 批次 | 来源 | 规模 | 入口 |
+| 批次 | 来源 | 规模或状态 | 入口 |
 |---|---|---|---|
-| `art-deco`（仓库根目录） | 20 篇 Art Deco 研究文献 | 56 张卡 / 111 条陈述 / 19 张示例图 | [README](../README.md) |
-| [`book-2012`](book-2012/) | 高兵强等著《装饰艺术运动》（上海辞书出版社，2012） | 105 张卡 / 105 份证据表 / 48 条关系 / 31 条图注 / 52 条边界案例 | [批次说明](book-2012/README.md) |
-| `design-history-16` | 16 份设计史文献 | 来源登记与第一步类型适配 | [适配报告](../04-processing/reports/design-history-16/step-1-type-adaptation/README.md) |
+| `art-deco`（仓库根目录） | 20 篇 Art Deco 研究文献 | 56 张卡 / 111 条陈述 / 19 张示例图 | [逐篇精读](../04-processing/reports/art-deco/README.md) |
+| [`book-2012`](book-2012/) | 高兵强等著《装饰艺术运动》（2012） | 105 张卡；第 1 章逐节精读，第 2–5 章及结语为首批种子卡 | [批次说明](book-2012/README.md) |
+| `design-history-16` | 16 篇设计史文献 | 125 条对象候选 / 99 条主张候选 / 105 条关系候选 | [逐篇精读](../04-processing/close-reading/design-history-16/README.md) |
+| [`world-design-history-37`](world-design-history-37/) | 《世界设计史》I、II 两卷 | 37 章 / 729 小节 / 12,537 条知识元记录；含待审与拒绝记录 | [批次说明](world-design-history-37/BATCH-README.md) |
 
 ## Art Deco 的两个批次
 
