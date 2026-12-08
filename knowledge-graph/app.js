@@ -210,7 +210,97 @@
     filter.append('feComponentTransfer').append('feFuncA').attr('type','linear').attr('slope','.27');
     const merge=filter.append('feMerge');merge.append('feMergeNode');merge.append('feMergeNode').attr('in','SourceGraphic');
   }
+  function illustrationsFor(node) {
+    const catalog = window.atlasIllustrations;
+    if (!catalog) return [];
+    const grouped = node.kind === 'name' || node.kind === 'comparison';
+    const ids = grouped ? children.get(node.id) || [] : [node.id];
+    const items = new Map();
+    for (const id of ids) {
+      const record = catalog.records[id];
+      if (!record) continue;
+      for (const key of record.images) {
+        if (!items.has(key) || (!items.get(key).summary && record.summary)) {
+          items.set(key, {key, ...catalog.assets[key], summary:record.summary, record:byId.get(id)});
+        }
+      }
+    }
+    return [...items.values()];
+  }
+  function imageSource(item) {
+    return window.atlasImagePreviews?.[item.key] || '../' + item.path.split('/').map(encodeURIComponent).join('/');
+  }
+  function openIllustration(node, items, index) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'illustration-dialog';
+    dialog.setAttribute('aria-label',node.label + '的配图');
+    const close = appendText(dialog,'button','关闭','illustration-close');
+    close.type = 'button';
+    close.onclick = () => dialog.close();
+    appendText(dialog,'h3',node.label);
+    const explanation = window.atlasIllustrations.records[node.id]?.summary || node.description;
+    if (explanation) appendText(dialog,'p',explanation,'illustration-explanation');
+    drawGallery(dialog,node,items,index,true);
+    dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+    dialog.addEventListener('click',event=>{
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+    document.body.appendChild(dialog);
+    dialog.showModal();
+  }
+  function drawGallery(container, node, items, index = 0, enlarged = false) {
+    const gallery = document.createElement('section');
+    gallery.className = 'node-gallery';
+    gallery.setAttribute('aria-label','节点配图');
+    container.appendChild(gallery);
+    const header = document.createElement('div');
+    header.className = 'gallery-header';
+    gallery.appendChild(header);
+    appendText(header,'strong','配图');
+    const counter = appendText(header,'span','');
+    if (items.length > 1) {
+      for (const [label,mark,step] of [['上一张','‹',-1],['下一张','›',1]]) {
+        const control = appendText(header,'button',mark);
+        control.type = 'button';
+        control.setAttribute('aria-label',label);
+        control.onclick = () => {index = (index + step + items.length) % items.length; display();};
+      }
+    }
+    const figure = document.createElement('figure');
+    gallery.appendChild(figure);
+    const frame = document.createElement(enlarged ? 'div' : 'button');
+    frame.className = 'gallery-frame';
+    if (!enlarged) {
+      frame.type = 'button';
+      frame.setAttribute('aria-label','放大查看配图');
+      frame.onclick = () => openIllustration(node,items,index);
+    }
+    figure.appendChild(frame);
+    const caption = appendText(figure,'figcaption','');
+    const context = appendText(gallery,'p','','gallery-context');
+    const source = appendText(gallery,'a','','gallery-source');
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    function display() {
+      const item = items[index];
+      const img = new Image();
+      img.alt = item.caption;
+      img.onerror = () => {if (img.parentNode === frame) frame.textContent = '图片加载失败，可点击下方图注来源。';};
+      frame.replaceChildren(img);
+      img.src = imageSource(item);
+      counter.textContent = items.length > 1 ? (index+1) + ' / ' + items.length : '';
+      caption.textContent = item.caption;
+      context.hidden = !(item.record.id !== node.id && item.summary);
+      context.textContent = context.hidden ? '' : (item.record.batch || '来源记录') + '：' + item.summary;
+      source.textContent = item.credit + ' · 图注 ↗';
+      source.href = sourceUrl(item.source) + '?plain=1#L' + item.line;
+    }
+    display();
+  }
   function showDetail(node) {
+    document.querySelector('.mobile-illustration')?.remove();
     const panel=$('detail-panel'); panel.replaceChildren();
     const box=document.createElement('div');box.className='detail-content';panel.appendChild(box);
     const names={root:'知识库',module:'探索模块',chapter:'书籍章节',section:'小节',paper:'文献',unit:'知识记录',card:'知识卡',candidate:'对象候选',claim:'研究主张',relation:'关系线索',figure:'图示记录',category:'分类',name:'同名记录 · 待核',comparison:'跨来源 · 待核',reference:'原来源记录'};
@@ -218,7 +308,16 @@
     appendText(box,'h3',node.label);
     const lines=[]; if(node.type) lines.push(`原类型：${node.type}`); if(node.status) lines.push(`原状态：${prettyStatus(node.status)}`); if(node.description) lines.push(node.description);
     if(!lines.length) lines.push(countChildren(node.id)?`包含 ${countChildren(node.id)} 个下级条目，点击节点展开。`:'选择来源查看完整内容。');
+    const items = illustrationsFor(node);
     appendText(box,'p',lines.join('\n'));
+    if (items.length) {
+      const summary = window.atlasIllustrations.records[node.id]?.summary;
+      if (summary) appendText(box,'p',summary,'illustration-summary');
+      drawGallery(box,node,items);
+      const shortcut = appendText(document.querySelector('.graph-card'),'button','查看配图','mobile-illustration');
+      shortcut.type = 'button';
+      shortcut.onclick = () => openIllustration(node,items,0);
+    }
     if(node.evidence) appendText(box,'div',`原文线索：${node.evidence}`,'evidence');
     const links=document.createElement('div');links.className='detail-links';box.appendChild(links);
     if(node.source){const a=document.createElement('a');a.href=sourceUrl(node.source);a.target='_blank';a.rel='noopener noreferrer';a.textContent='查看 GitHub 来源 ↗';links.appendChild(a);}
