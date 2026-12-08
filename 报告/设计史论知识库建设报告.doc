@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>设计史论知识库建设报告</title>
+<style>
+@page { size: A4; margin: 2.2cm 2.0cm 2.2cm 2.0cm; }
+body { font-family: "Microsoft YaHei", "SimSun", sans-serif; color:#222; line-height:1.65; font-size:11pt; }
+h1 { text-align:center; font-size:25pt; margin-top:100px; color:#19324d; }
+.subtitle { text-align:center; font-size:14pt; color:#53708a; margin:20px 0 70px; }
+h2 { color:#19324d; font-size:18pt; border-bottom:2px solid #426b8a; padding-bottom:6px; margin-top:28px; }
+h3 { color:#315b78; font-size:13pt; margin-top:20px; }
+p { text-indent:2em; margin:7px 0; }
+.noindent { text-indent:0; }
+table { border-collapse:collapse; width:100%; margin:12px 0 18px; font-size:9.5pt; }
+th,td { border:1px solid #9eacb8; padding:6px 7px; vertical-align:top; }
+th { background:#e9f0f5; color:#19324d; }
+.small { font-size:9pt; color:#555; }
+.note { background:#f1f5f8; border-left:4px solid #6085a0; padding:9px 13px; margin:12px 0; }
+.figure { text-align:center; margin:18px auto; page-break-inside:avoid; }
+figcaption { font-size:9pt; color:#555; margin-top:5px; }
+a { color:#205c8a; text-decoration:underline; }
+.break { page-break-before:always; }
+.covermeta { text-align:center; margin-top:100px; color:#555; }
+</style>
+</head>
+<body>
+<h1>设计史论知识库建设报告</h1>
+<div class="subtitle">专题：Art Deco（装饰艺术）运动的跨地域传播与设计实践</div>
+<div class="covermeta">基于 GitHub 公开仓库 jingwen706904-coder/tjw<br>报告版本：2026年12月8日<br>专题知识库状态：已建成并持续迭代（含候选与待裁决数据）</div>
+<div class="break"></div>
+<p class="noindent"><b>报告说明。</b>本报告以仓库中已登记的 Art Deco 专题为核心，依据来源清单、知识卡、证据表、逐篇精读与复核记录撰写；不把仓库其他批次的数量冒充为 Art Deco 专题成果。报告明确区分“知识卡/主张”“原文关系读法/关系候选”和“已统一的正式关系”，避免把待审核信息写成已确认事实。全库包含《世界设计史》两卷、2012年专著、20篇 Art Deco 研究文献及其他设计史材料；其中世界设计史、16篇其他设计史文献等只作为扩展语境，不计入下文 Art Deco 专题核心统计。</p>
+<div class="note"><b>关键口径：</b>20篇专题研究文献批次：56张知识卡、56份证据表、111条卡片陈述；逐篇阅读记录318条对象陈述、79条关系读法；2012年专著批次另有105张卡、105份证据表、第1章48条原文关系、31条图示资产。两批粒度和状态不同，不简单相加为“正式实体/正式关系总数”。</div>
+
+<h2>一、文献来源与数量</h2>
+<h3>1.1 专题边界与来源类型</h3>
+<p>本知识库选择“Art Deco运动在20世纪上半叶的跨地域传播及其建筑、平面、时尚、家具、珠宝等设计实践”为具体专题。时间重点为两次世界大战之间，同时保留能够解释运动前史、传播、战后记忆及遗产再利用的材料。空间覆盖中国、印尼、菲律宾、新西兰、巴基斯坦、英国、东欧及西欧等案例。研究对象必须能落到可识别的设计史论事实：设计者、作品/建筑、出版物、展览事件、设计观念/术语、制度或传播关系，并有可回查的文本或图注证据。</p>
+<table>
+<tr><th>来源层</th><th>纳入数量与出处</th><th>在本专题中的用途与边界</th></tr>
+<tr><td>专题二手研究文献</td><td>20篇，编号AD01—AD20；每篇有独立来源登记、转写/精读入口，出版方或PDF入口按各自来源记录保存。总目录：<a href="https://github.com/jingwen706904-coder/tjw/blob/main/02-sources/README.md">02-sources/README.md</a>；逐篇题名及精读统计：<a href="https://github.com/jingwen706904-coder/tjw/blob/main/04-processing/reports/art-deco/README.md">Art Deco逐篇精读</a>。</td><td>提供地区案例、设计史论阐释、人物/作品识别、设计归属与概念用法。按论文原有论证和证据登记，不把论文中的当代设计提案自动当作历史事实。</td></tr>
+<tr><td>专题专著</td><td>1部：高兵强等著《装饰艺术运动 ART DECO》，上海辞书出版社，2012年2月第1版，ISBN 978-7-5326-3615-0。原书扫描及转写登记见<a href="https://github.com/jingwen706904-coder/tjw/blob/main/batches/book-2012/02-sources/README.md">专著来源登记</a>。</td><td>全书拆为10个转写单元，共5,329行、497条图注；知识元覆盖并不等于全书穷尽：第1章逐节精读，后续章节仍有种子卡/待续读内容。</td></tr>
+<tr><td>一手史料/实物证据</td><td>不另计独立原始档案或古籍。专题论文及专著所引历史期刊封面、建筑、家具、服饰、珠宝、展览及图版，以被引文献和图注作为“二手来源中的一手对象证据”登记。专著来源仓库登记505个图版文件；文章批次登记296条图注（对应296个PDF页匹配记录）及19张可浏览示例图。</td><td>本库不声称已直接采集博物馆藏品数据库、档案馆原件或古籍全文。图像用于识别具体对象、图注署名、媒介/形态和来源定位；图像本身不能单独证明设计意图、影响关系或年代。</td></tr>
+<tr><td>扩展语境（不计入专题核心统计）</td><td>《世界设计史》I、II卷37章；另有16篇设计史文献及《装饰艺术运动》专题书批次。</td><td>用于跨主题背景与后续知识融合，不把这些批次的12,537条知识元记录等直接说成Art Deco专题成果。</td></tr>
+</table>
+<h3>1.2 20篇专题论文范围（按仓库编号登记）</h3>
+<p class="noindent small">以下题名按来源目录记录；AD编号是仓库内稳定引用入口，文献的出版信息、PDF/出版方链接及转写指纹以对应目录为准。</p>
+<table><tr><th>编号</th><th>文献题名</th><th>主要对象范围</th></tr>
+<tr><td>AD01</td><td>A Study of Art Déco in the Context of Modern Chinese Design History</td><td>中国现代设计史、Art Deco</td></tr>
+<tr><td>AD02</td><td>Prosthetic Nostalgia: History and Memory in “Art Deco Napier”</td><td>纳皮尔、建筑遗产与记忆</td></tr>
+<tr><td>AD03</td><td>MODERNIST HERITAGE OF KARACHI: AN ARCHIVAL OF A COLLECTIVE MEMORY FROM AN ART DECO LENS</td><td>卡拉奇现代主义遗产</td></tr>
+<tr><td>AD04</td><td>Adaptations in early 20th-century modern Chinese architecture: The pursuit of a “new architectural style” in Art Deco</td><td>中国现代建筑与风格转译</td></tr>
+<tr><td>AD05</td><td>TROPICAL ART DECO ARCHITECTURE IN BANDUNG 1925–1940: HOW GLOBAL ISSUES UNDERGO LOCALIZATION</td><td>万隆热带Art Deco建筑</td></tr>
+<tr><td>AD06</td><td>Bulacan capitol building: A reconnaissance survey of art deco heritage structure designed by Arch. Juan M. Arellano</td><td>菲律宾布拉干省议会大厦</td></tr>
+<tr><td>AD07</td><td>The Transformation of Early Chinese Comics in the Context of Art Deco</td><td>中国早期漫画与视觉设计实践</td></tr>
+<tr><td>AD08</td><td>Langgam Art Deco pada Desain Interior Maison Teraskita Bandung</td><td>万隆室内设计与建筑更新</td></tr>
+<tr><td>AD09</td><td>Interior Revitalization of Indonesian National Building Gresik with Art Deco Themed Damar Kurung</td><td>格雷西克建筑更新与地方图像传统</td></tr>
+<tr><td>AD10</td><td>Eksplorasi Karakteristik Art deco di Kota Bandung sebagai Inspirasi Desain Interior Lobi Hotel dengan Pendekatan Eklektik</td><td>万隆建筑特征与室内设计</td></tr>
+<tr><td>AD11</td><td>Female Figures in the Art Deco Style: An Analysis of Graphic Art in Periodicals from Lviv, Western Europe, and the USA (1919–1939)</td><td>期刊平面与女性形象</td></tr>
+<tr><td>AD12</td><td>Studi Literatur: Hubungan Sejarah Perkembangan Art Deco dengan Dunia Fashion</td><td>时尚设计史</td></tr>
+<tr><td>AD13</td><td>Art Deco in Estonian and Latvian Graphic Design Journals</td><td>爱沙尼亚、拉脱维亚设计期刊</td></tr>
+<tr><td>AD14</td><td>Consuming the image of “Japan” in British Art Deco fashion</td><td>英国时尚与日本意象</td></tr>
+<tr><td>AD15</td><td>Penerapan Gaya Art Deco pada Environmental Graphic Design di SMKN 15 Bandung</td><td>环境图形与学校导视</td></tr>
+<tr><td>AD16</td><td>Art Deco in the Graphics of Ukrainian Periodicals of Lviv and Europe in the Interwar Period of the 20th Century: Zoomorphic Motifs</td><td>乌克兰期刊图形与动物母题</td></tr>
+<tr><td>AD17</td><td>Mobilya tarihine genel bakış ve art deco</td><td>家具史及Art Deco</td></tr>
+<tr><td>AD18</td><td>The Participation of Russian Architects and Sculptors in Making the Art Deco Architecture in Serbia</td><td>塞尔维亚建筑与俄籍设计者</td></tr>
+<tr><td>AD19</td><td>Art Deco: The Period, the Jewelry</td><td>珠宝与设计时期</td></tr>
+<tr><td>AD20</td><td>Masterpieces of Jeweller's Art in the Egyptian Style Made by Cartier in the Period of Art Deco</td><td>卡地亚珠宝与埃及风格资源</td></tr>
+</table>
+<h3>1.3 数量边界与剔除原则</h3>
+<p>专题论文纳入标准为：研究主题明确指向Art Deco设计史，或对可识别的历史设计对象、设计者、传播/接受、技术与地域转化提出实质论述；有可定位的文本段落、图注或书目来源。建筑、室内、平面、漫画、时尚、家具、珠宝等并非因“视觉上相似”而自动入库，而是须与历史语境、作者论述或具体对象形成可证关系。</p>
+<p>剔除/降级规则包括：仅泛谈当代“Art Deco风格灵感”而没有历史对象或史料证据的内容；无法定位作者、年代、对象和来源的网络图片；纯视觉文化现象（如只谈消费形象/审美接受）而未能连到设计对象、生产者、媒介或设计史论问题的部分；重复图像和仅作装饰性配图的材料；由图像联想生成、但原文没有支持的影响/师承/设计归属。有关历史期刊图像的研究仍可入库，但只抽取与设计对象、作者、出版物及其历史语境相关的陈述，不把所有图像主题泛化成设计知识。</p>
+<p>边界审查的实际证据为20篇文章各有一条边界复核记录；专著批次登记52条边界案例，尤其区分“术语/作品/风格”“建筑/地点”“建筑/构件”“期刊/封面/分析图”“历史实物/当代更新方案”等。书批次中“材料”有重复案例进入候选池，但未擅自新增类型。</p>
+
+<h2>二、制作流程</h2>
+<h3>2.1 从来源到知识库的全链路</h3>
+<table><tr><th>阶段</th><th>实施内容</th><th>可复核产物</th></tr>
+<tr><td>1. 来源登记</td><td>建立AD01—AD20来源编号、独立文件夹和来源目录；专著建立书目记录、扫描/解析稿登记、文件哈希和图版目录。对引文与原始转写版本建立稳定定位。</td><td><a href="https://github.com/jingwen706904-coder/tjw/blob/main/02-sources/registry.yml">来源登记表</a>、AD逐篇README、专著ADB01—ADB10。</td></tr>
+<tr><td>2. 文本预处理</td><td>扫描PDF经MinerU解析为Markdown转写；按原书章节/论文段落切分，保留行号、图注、PDF物理页等定位信息。OCR噪声、版面错位、异体拼写和缺失图版保留为已知限制，不以自动修复替代证据。</td><td>转写文本、图注索引、来源指纹；论文批次296条图注和296页匹配记录。</td></tr>
+<tr><td>3. 逐篇阅读与候选抽取</td><td>按文献和阅读区段记录对象陈述、术语/观念、设计事实及关系读法；抽取对象候选、关系候选和图像证据，候选均带来源位置与短引文或原文行号。</td><td>311个阅读区段、318条对象陈述、79条关系读法；书批次逐节阅读记录及对象/关系表。</td></tr>
+<tr><td>4. 知识元建卡</td><td>依类型规则判断人物、作品、建筑、出版物、事件、地点、文化、术语、观念、机构、工序等实体；每个可区分对象设稳定卡片路径，聚合跨文献陈述与来源，不把同名自动等同。</td><td>文章批次56张卡及56份证据表；书批次105张卡及105份证据表。</td></tr>
+<tr><td>5. 关系构建</td><td>保留原文关系角色和方向（如“设计”“创作”“共同创办”“师从”“刊载于”“图注署名”）；把不明确的关系放入候选或待复核区，不以共现代替因果/影响关系。时间、地点、对象状态作为关系语境约束。</td><td>书第1章48条带原文行号及引文的关系；文章批次79条关系读法及另列的11条既有候选关系。</td></tr>
+<tr><td>6. 人工复核与边界裁决</td><td>人工对照原文行号和���下文，核对设计归属、角色、对象身份、年代及译名；对误分、重复、证据不足的候选降级、拆分、合并到既有卡或待裁决，不抹去冲突版本。</td><td>20篇论文边界复核；关系复核表；专著52条边界案例及OCR/图注限制说明。</td></tr>
+<tr><td>7. 自动校验与入库迭代</td><td>使用仓库Python脚本核对计数、路径、类型/字段、证据链接、行号和站内链接；更新索引和批次报告。跨批次同名记录保留来源与原类型/状态，融合层仅供检索对照，未经裁决不强制合并。</td><td>批次核对报告、知识索引、流程报告及<a href="https://jingwen706904-coder.github.io/tjw/knowledge-graph/">交互知识图谱</a>。</td></tr>
+</table>
+<h3>2.2 人机协同与工具职责</h3>
+<p>已能从仓库记录确认的自动化工具包括MinerU（PDF文本/版面解析）及项目内Python脚本：<code>discover_design_history_candidates.py</code>、<code>review_design_history_candidates.py</code>、<code>validate_design_history_candidates.py</code>、<code>build_design_history_close_reading_audit.py</code>、<code>verify_design_history_types.py</code>、<code>verify_repository.py</code>等。脚本负责候选整理、结构校验、计数、引用/路径检查和审计产物生成，不替代历史判断。仓库现有文档未明确记录具体大语言模型名称、版本或调用参数，因此本报告不虚构模型型号，也不声称所有卡片都由某个模型自动生成。</p>
+<p>人工作为最终裁决环节：确认某段话是否构成可入库的设计史陈述；判断“作者/图注署名/肖像对象/设计者”角色；处理译名、异名与同名；判断图像能支持到何种程度；区分历史对象、设计方案和当代更新项目；批准或拒绝关系候选。AI/自动化适合扩大初筛与格式化，不能独立确认因果、影响、师承或档案真实性。</p>
+<p>迭代采用“候选—复核—保留/拒绝/待定—再生成索引”的方式。类型规则差异或新字段需求先进候选池；只有明确裁决并更新注册表才改变知识标准。当前关系谓词仍有未归一情况：书批次记录40种中文关系表述，其中21种不在73个受控谓词中，故“关系读法”与“正式受控关系”须分开统计。</p>
+
+<h2>三、知识标准与分类体系</h2>
+<h3>3.1 知识元粒度与著录规范</h3>
+<p>最小知识元不是孤立关键词，而是“单一可指认对象/概念 + 来源支持的属性或断言”。当对象能独立承载设计史陈述，或是关系不可替代的端点时建卡；仅作为修饰词、泛化风格标签、无法区分的局部构件或缺乏独立证据者，保留在所属对象的属性/证据中或不入卡。一个来源可产生多条原文主张；同一实体可由多来源支持，因此卡片数不等于主张数或关系数。</p>
+<p>采用KDS 15类作为基线，卡片通用元数据包括标题、中英文名、类型、来源（citation、location、doc_id）、创建/更新、别名、子类、状态、争议、证据状态、置信度、外部链接和所在地等；内容分为“描述、知识主体、来源语境、评价与争议、关系”五节。字段是否适用依类型配置；Art Deco书批次的专有字段仍存在缺口，另记候选而不伪称完整统一。</p>
+<p>证据定位优先使用来源编号和原文行号（例如AD01 L129、ADB04 L129），并保留逐字短引文/上下文、PDF物理页或图注位置。来源清单保留原文版本指纹。转述须与原文可区分；引文冲突并列记录，OCR不确定标注待核。图注、图像和正文是不同证据类型，图注署名不能自动升级为设计者认定。</p>
+<h3>3.2 核心实体类型和字段</h3>
+<table><tr><th>实体类型</th><th>判定原则/示例</th><th>重点属性</th></tr>
+<tr><td>人物</td><td>可指认自然人；如刘既漂、斯胡马克、张光宇、保罗·波烈。</td><td>中外文名/异名、身份、活动年代、履历、职业角色；某项目的具体职责须有来源。</td></tr>
+<tr><td>作品</td><td>可移动、可观看/触摸的设计对象；如漫画、期刊封面、家具、珠宝。</td><td>作者/归属、媒介、材料、形式、创作时间、图号/刊期、存世/图像证据。</td></tr>
+<tr><td>建筑</td><td>建造、不可移动、可进入的对象；如纳皮尔州立剧院、迈杰斯蒂克电影院。</td><td>设计者（有证据时）、年代、地点、功能、构件、使用/改造沿革和史料出处。</td></tr>
+<tr><td>出版物</td><td>具有刊行及书目身份的书刊；如《新家》杂志。</td><td>刊名、出版时间/期次、刊行主体、封面作品关联及对应来源。</td></tr>
+<tr><td>事件</td><td>有起止时间/参与者的一次性事件；如1925年巴黎博览会、1929年西湖博览会。</td><td>时间、地点、参与者、事件性质及其与设计项目关系。</td></tr>
+<tr><td>地点/机构</td><td>地理实体与具有组织边界的主体分开，如纳皮尔、杭州国立艺术院。</td><td>地点层级/名称异体；机构性质、沿革、成员/职能。</td></tr>
+<tr><td>文化/术语/观念/工序</td><td>分别描述共享的设计运动/传统、可定义词语、由多个术语构成的思想主张、可重复操作。</td><td>词形与历史用法、定义来源、传播语境、主张构成、演变和步骤/角色。</td></tr>
+</table>
+<h3>3.3 关系类型、方向和消歧原则</h3>
+<p>关系以有方向的“主语—谓词—宾语”记录，必须有原文证据、来源定位及可解释的角色。当前语料中可见的关系类型包括：设计/创作/制作/图注署名；提出概念/阐释/使用术语；师从/影响或被列为思想来源；共同创办/任职/获得委托；刊载于/作为某期封面；发生于/位于/服务于；采用图像主题/使用构件等。原文措辞先保留，关系标准化状态另行记录；“同篇提及”不等于“影响”，“图注署名”不等于作者身份，“被用作灵感”须明确来源语句。</p>
+<p>实体消歧采用可追溯而不强并原则：优先比对原文外文拼写、职业/时期/地理、作品题名与书目号；翻译名作为别名；证据不足则保留并列记录或标待裁决。同一刊物与某期封面、封面上的图案、研究者的分析图分为不同实体；历史建筑、后续改造方案和方案渲染图分开；1924与1925年相似的卡地亚圣甲虫胸针不因题材相同而合并。跨批次同名项是检索分组而非身份认定。</p>
+<div class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="245" viewBox="0 0 720 245">
+<rect width="720" height="245" fill="#f7fafc"/>
+<g stroke="#6b879b" stroke-width="2" fill="none"><path d="M150 80 L300 55"/><path d="M150 80 L300 125"/><path d="M150 80 L300 195"/><path d="M420 55 L560 80"/><path d="M420 125 L560 80"/><path d="M420 195 L560 80"/><path d="M420 125 L560 165"/></g>
+<g font-family="Microsoft YaHei, sans-serif" text-anchor="middle"><rect x="25" y="53" width="125" height="54" rx="12" fill="#d9e8f2" stroke="#52758e"/><text x="87" y="85" font-size="17">设计史文献</text><rect x="300" y="28" width="120" height="54" rx="12" fill="#e6edf2" stroke="#52758e"/><text x="360" y="60" font-size="16">人物</text><rect x="300" y="98" width="120" height="54" rx="12" fill="#e6edf2" stroke="#52758e"/><text x="360" y="130" font-size="16">作品/建筑</text><rect x="300" y="168" width="120" height="54" rx="12" fill="#e6edf2" stroke="#52758e"/><text x="360" y="200" font-size="16">术语/观念</text><rect x="560" y="53" width="135" height="54" rx="12" fill="#dcebdc" stroke="#648363"/><text x="627" y="85" font-size="16">带出处的主张</text><rect x="560" y="138" width="135" height="54" rx="12" fill="#f8e9cf" stroke="#aa8247"/><text x="627" y="170" font-size="16">候选关系</text><text x="225" y="75" font-size="12" fill="#526878">抽取</text><text x="495" y="67" font-size="12" fill="#526878">证据支持</text><text x="495" y="155" font-size="12" fill="#526878">人工复核</text></g></svg>
+<figcaption>图1　知识库证据链与建库层级示意。示意图依据仓库现行流程整理，不是原应用截图；候选关系须经复核，不自动成为正式关系。</figcaption></div>
+
+<h2>四、成果描述与有效性评估</h2>
+<h3>4.1 可核验量化成果</h3>
+<table><tr><th>成果口径</th><th>数量</th><th>统计解释</th></tr>
+<tr><td>Art Deco专题研究论文</td><td>20篇</td><td>AD01—AD20，均有来源登记和逐篇阅读入口。</td></tr>
+<tr><td>文章批次知识元卡/证据表</td><td>56张 / 56份</td><td>卡片按类型分布：人物10、机构2、文化2、地点2、建筑10、作品12、出版物1、术语11、观念1、事件4、工序1。</td></tr>
+<tr><td>文章批次卡片陈述</td><td>111条</td><td>已纳入知识卡的来源陈述，不等同于互不重复的事实总数。</td></tr>
+<tr><td>逐篇阅读覆盖</td><td>311区段；318条对象陈述</td><td>对象陈述按阅读记录计，同一对象可能重复出现。</td></tr>
+<tr><td>关系读法/既有候选</td><td>79条 / 11条</td><td>保留原文语义和出处；不等同于79条或90条已统一的正式图谱关系。</td></tr>
+<tr><td>文章图像著录</td><td>296条图注；19张示例图</td><td>296条图注有PDF页匹配；7处来源PDF图注恢复记录。</td></tr>
+<tr><td>专题书批次</td><td>105张卡、105份证据表</td><td>第1章逐节阅读：79个知识元、48条原文关系、31项图示资产、52条边界案例。全书497条图注中目前图注覆盖105条（21.1%），不代表全部处理完成。</td></tr>
+<tr><td>类型与关系规范</td><td>KDS 15类；11类适用</td><td>书批次另有2类边缘、2类不适用；“材料”只入候选池。关系谓词存在未归一项。</td></tr>
+</table>
+<div class="figure">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300">
+<rect width="720" height="300" fill="#fbfcfd"/>
+<text x="360" y="25" text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="17" fill="#19324d">20篇研究文献知识卡类型分布（n=56）</text>
+<g font-family="Microsoft YaHei,sans-serif" font-size="12" fill="#333">
+<text x="55" y="62">作品</text><rect x="150" y="47" width="240" height="18" fill="#477895"/><text x="400" y="62">12</text>
+<text x="55" y="91">术语</text><rect x="150" y="76" width="220" height="18" fill="#5989a3"/><text x="380" y="91">11</text>
+<text x="55" y="120">人物</text><rect x="150" y="105" width="200" height="18" fill="#6b9ab2"/><text x="360" y="120">10</text>
+<text x="55" y="149">建筑</text><rect x="150" y="134" width="200" height="18" fill="#79a7bd"/><text x="360" y="149">10</text>
+<text x="55" y="178">事件</text><rect x="150" y="163" width="80" height="18" fill="#8eb4c6"/><text x="240" y="178">4</text>
+<text x="55" y="207">机构 / 文化 / 地点</text><rect x="150" y="192" width="40" height="18" fill="#a7c3d0"/><text x="200" y="207">各2</text>
+<text x="55" y="236">出版物 / 观念 / 工序</text><rect x="150" y="221" width="20" height="18" fill="#c1d5de"/><text x="180" y="236">各1</text>
+</g><line x1="150" y1="260" x2="390" y2="260" stroke="#555"/><text x="150" y="280" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#555">0</text><text x="270" y="280" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#555">6</text><text x="380" y="280" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#555">12 张卡</text>
+</svg><figcaption>图2　专题论文知识卡的类型分布。数据源：04-processing/reports/art-deco/data/inventory.json及仓库README分类索引。</figcaption></div>
+<h3>4.2 图谱结构与领域知识发现</h3>
+<p>交互图谱入口：<a href="https://jingwen706904-coder.github.io/tjw/knowledge-graph/">https://jingwen706904-coder.github.io/tjw/knowledge-graph/</a>。图谱依据仓库某一提交快照生成；层级连线用于浏览，粉色虚线表示批次记录的候选关系，两者不能混作经确认的学术关系。访问图谱可按人物、作品、建筑、事件、出版物等节点展开；节点详情可返回GitHub知识卡/来源。下图为报告中根据已复核文献关系绘制的代表性局部，不伪装成系统截图。</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+<rect width="720" height="330" fill="#f8fafc"/>
+<g stroke="#63839a" stroke-width="2" fill="none"><path d="M150 70 L310 70"/><path d="M150 70 L310 160"/><path d="M150 70 L310 250"/><path d="M420 70 L560 110"/><path d="M420 160 L560 110"/><path d="M420 250 L560 110"/><path d="M420 160 L560 230"/></g>
+<g font-family="Microsoft YaHei,sans-serif" text-anchor="middle"><rect x="25" y="44" width="125" height="52" rx="11" fill="#dbe9f1" stroke="#52758e"/><text x="87" y="75" font-size="15">AD04</text><rect x="310" y="44" width="110" height="52" rx="11" fill="#e8eef2" stroke="#52758e"/><text x="365" y="75" font-size="15">刘既漂</text><rect x="310" y="134" width="110" height="52" rx="11" fill="#e8eef2" stroke="#52758e"/><text x="365" y="165" font-size="14">杭州国立艺术院</text><rect x="310" y="224" width="110" height="52" rx="11" fill="#e8eef2" stroke="#52758e"/><text x="365" y="255" font-size="14">巴黎博览会中国馆</text><rect x="560" y="84" width="140" height="52" rx="11" fill="#dcebdc" stroke="#648363"/><text x="630" y="115" font-size="14">具体史实主张</text><rect x="560" y="204" width="140" height="52" rx="11" fill="#f8e9cf" stroke="#aa8247"/><text x="630" y="235" font-size="14">来源与证据定位</text><text x="230" y="60" font-size="11" fill="#526878">记述</text><text x="230" y="150" font-size="11" fill="#526878">共同创办</text><text x="230" y="240" font-size="11" fill="#526878">任建筑师兼总监</text><text x="490" y="90" font-size="11" fill="#526878">支持</text><text x="490" y="220" font-size="11" fill="#526878">可回查</text></g></svg><figcaption>图3　中国设计史关联子图：AD04记载刘既漂与林风眠共同创办杭州国立艺术院，并记刘既漂参与1925年巴黎博览会中国馆设计/担任建筑师兼总监。图中省略了林风眠及展览节点以保持清晰；关系语义按仓库关系复核表限定。</figcaption></div>
+<p>该网络可支持若干可检验的知识发现路径。第一，跨地域传播不只呈现为风格标签：研究者可从人物—建筑—地点—出版物/事件路径比较全球设计资源如何在万隆、上海、纳皮尔、卡拉奇、塞尔维亚等地被重新解释；例如AD05与AD10都指向斯胡马克相关建筑，仓库对De Majestic与伊索拉别墅分别登记设计关系，能够提出“同一设计者跨项目/地区实践”的比较问题，但不应仅据两条文献进一步推导师承或直接影响。</p>
+<p>第二，跨媒介研究可把运动名称与具体作品区分开：AD11、AD16共同指向《新家》出版物，但各自涉及不同年代封面及不同作者；把杂志、封面作品和作者分别建卡，能追踪期刊传播与平面风格变化，避免将整本刊物误作单一作品。第三，概念可与历史对象建立证据链，例如“义肢式怀旧”作为AD02作者使用的分析术语，与纳皮尔建筑及地震后记忆语境关联，支持概念史与遗产叙事的交叉阅读，而非把它误当作通用Art Deco风格名称。</p>
+<p>第四，知识库可以提示研究盲区而非替代论证：论文批次关系类型和地域分布可见跨区域案例较多，但当前结构中正式标准化关系还不足、部分材料依赖单篇来源，且书批次仅21.1%的图注覆盖率；因此可进一步补充原始期刊/档案、藏品编号、设计师档案与地区性书目，检验目前由二手研究形成的传播网络是否遗漏中介机构、工艺生产者和殖民/贸易制度等节点。</p>
+<h3>4.3 人工核验、去噪与有效性限制</h3>
+<p>仓库记录显示，20篇论文均完成边界审查；文章批次包含逐篇原文阅读区段、对象陈述和关系读法；关系复核文档对设计、共同创办、师承、创作、图注署名、封面刊载等逐条区分。例如，AD05对斯胡马克与De Majestic的关系限定为文中明确的建筑设计归属；AD04关于刘既漂、林风眠与杭州国立艺术院的共同创办关系分别保留主体角色；图注署名则仍注明其证据类型。专著第一章79个知识元、48条关系均对应阅读位置；书批次还单列52条类型/对象边界案例。</p>
+<p>去噪主要包括合并重复对象陈述到同一实体卡、拆分相似但不能证明同一的对象、排除只有名称没有实质断言的候选、把OCR或年代冲突标为待核、拒绝仅靠图像相似性生成的影响关系。仓库明确提示机械校验只能检验行号、引文、计数和链接，不能判断史学解释是否公允。当前材料没有提供人工抽检比例、幻觉错误率或双人一致性系数，故本报告不编造这些质量指标；有效性应理解为“证据可追溯、流程可复核、边界有记录”，而非已完成学术同行评审或全库无误。</p>
+<p>主要限制：①专题研究与二手论述占主导，原始档案/藏品目录尚未系统纳入；②论文来源跨语言，OCR、转写、译名与图注对应可能有误；③不同批次的类型/关系治理状态不完全一致；④79条关系读法并非都已映射为受控正式谓词；⑤2012年专著除第1章外仍有未完成的系统精读；⑥图像资产缺失或仅有图注时不得据此补写图像细节。后续工作宜优先补充权威档案与图像著录、复核高中心度关系、完善多语种实体别名和关系谓词映射，并为新增记录保存裁决者、日期、证据和版本历史。</p>
+<h3>4.4 仓库入口与图示使用说明</h3>
+<ul>
+<li>仓库主页：<a href="https://github.com/jingwen706904-coder/tjw">https://github.com/jingwen706904-coder/tjw</a></li>
+<li>Art Deco专题文献与逐篇精读：<a href="https://github.com/jingwen706904-coder/tjw/tree/main/04-processing/reports/art-deco">04-processing/reports/art-deco</a></li>
+<li>专题来源总目录：<a href="https://github.com/jingwen706904-coder/tjw/blob/main/02-sources/README.md">02-sources/README.md</a></li>
+<li>交互知识图谱：<a href="https://jingwen706904-coder.github.io/tjw/knowledge-graph/">GitHub Pages 知识图谱</a></li>
+</ul>
+<p class="small noindent"><b>图像说明：</b>本报告嵌入3张依据仓库统计和已登记关系整理的矢量示意图，方便Word中阅读和打印；它们不是浏览器运行截图，也不替代图谱系统界面截图。若提交规范要求“系统局部截图”，建议打开上述在线图谱，分别截取（1）全库/专题入口结构，（2）中国Art Deco人物—建筑关联，（3）跨地域建筑/期刊关联，并以原始清晰度插入本报告；不得将本报告的关系示意图标注为应用截图。</p>
+<p class="small noindent">数据核对依据：仓库README、04-processing/reports/art-deco/data/inventory.json、reading-stats.json、verification.md、batches/book-2012/README.md、batches/book-2012/02-sources/README.md及04-processing/pools/relation-review.md。数据快照以报告生成日所查看的main分支仓库记录为准；后续仓库更新可能造成数值变化。</p>
+</body></html>
