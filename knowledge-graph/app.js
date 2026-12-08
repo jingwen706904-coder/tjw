@@ -46,11 +46,18 @@
   const positions = new Map(), anchors = new Map();
   const svg = d3.select('#graph'), defs = svg.append('defs'), viewport = svg.append('g');
   const edges = viewport.append('g'), relations = viewport.append('g'), labels = viewport.append('g'), circles = viewport.append('g');
-  const zoom = d3.zoom().on('zoom', e => {
+  const zoom = d3.zoom().clickDistance(3).on('start.follow', e => {
+    if(e.sourceEvent) stopFollowing();
+  }).on('zoom', e => {
     viewport.attr('transform', e.transform);
     $('zoom-level').textContent = fmt(Math.round(e.transform.k * 100)) + '%';
   });
-  svg.call(zoom).on('dblclick.zoom', null);
+  svg.call(zoom).on('dblclick.zoom', null).on('click.follow', e => {
+    if(!nodes.length || e.defaultPrevented || e.target.closest('.node')) return;
+    const view=d3.zoomTransform(svg.node());
+    const [x,y]=view.invert(d3.pointer(e,svg.node()));
+    flyTo({x,y},view.k*1.35);
+  });
   function gradients() {
     for (const [key,[light,dark]] of Object.entries(modules)) {
       const g = defs.append('radialGradient').attr('id','g-'+key).attr('cx','.34').attr('cy','.20').attr('r','.88');
@@ -138,7 +145,7 @@
     groups.select('.toggle-sign').text(d=>expanded.has(d.id)?'−':'+');
     groups.select('title').text(d=>d.label);
     groups.call(d3.drag().clickDistance(3).on('start',(e,d)=>{
-      svg.interrupt();if(!e.active) simulation.alphaTarget(.15).restart();d.fx=d.x;d.fy=d.y;
+      stopFollowing();if(!e.active) simulation.alphaTarget(.15).restart();d.fx=d.x;d.fy=d.y;
     }).on('drag',(e,d)=>{d.fx=e.x;d.fy=e.y;}).on('end',(e,d)=>{
       if(!e.active) simulation.alphaTarget(0);
       if(anchors.has(d.id)) {anchors.set(d.id,[d.fx,d.fy]);setAnchorForces();}
@@ -171,17 +178,40 @@
     const angles=[-118,-64,-17,25,69,118,158,201];
     childIds('root').forEach((id,i)=>{const a=angles[i]*Math.PI/180;anchors.set(id,[Math.cos(a)*rx,Math.sin(a)*ry]);});
   }
-  function camera(x,y,k,ms=450) {
-    const transform=d3.zoomIdentity.translate(width/2-x*k,height/2-y*k).scale(k);
-    svg.interrupt();
-    if(duration(ms)) svg.transition().duration(ms).call(zoom.transform,transform);
-    else svg.call(zoom.transform,transform);
+  function stopFollowing() {
+    svg.interrupt('camera').interrupt();
+    simulation?.on('tick.follow',null);
+  }
+  function flyTo(target,k,ms=480) {
+    stopFollowing();
+    const start=d3.zoomTransform(svg.node());
+    const [x0,y0]=start.invert([width/2,height/2]);
+    const scale=d3.interpolateNumber(start.k,k);
+    function frame(t) {
+      const x=x0+(target.x-x0)*t, y=y0+(target.y-y0)*t;
+      const transform=d3.zoomIdentity.translate(width/2,height/2).scale(scale(t)).translate(-x,-y);
+      svg.call(zoom.transform,transform);
+    }
+    function settle() {
+      // The force simulation may keep moving the selected node after the camera arrives.
+      if(target.id) simulation.on('tick.follow',()=>frame(1));
+    }
+    if(duration(ms)) svg.transition('camera').duration(ms).tween('follow',()=>frame).on('end.follow',settle);
+    else {frame(1);settle();}
+  }
+  function followNode(id,preview=false) {
+    const node=nodes.find(n=>n.id===id);
+    const current=d3.zoomTransform(svg.node()).k;
+    const readableMax=Math.min(4,Math.min(width,height)*.38/(2*node.r));
+    const wanted=preview?1.4:Math.max(1.4,current*1.35);
+    flyTo(node,Math.max(current,Math.min(wanted,readableMax)));
+    if(!preview) $('graph-stage').scrollIntoView({block:'nearest',behavior:duration(1)?'smooth':'instant'});
   }
   function fit(ms=400) {
     if(!nodes.length)return;
     const x0=d3.min(nodes,d=>d.x-d.r-24),x1=d3.max(nodes,d=>d.x+d.r+24);
     const y0=d3.min(nodes,d=>d.y-d.r-12),y1=d3.max(nodes,d=>d.y+d.r+(d.kind==='module'?26:12));
-    camera((x0+x1)/2,(y0+y1)/2,Math.min(width/(x1-x0),height/(y1-y0),1.3),ms);
+    flyTo({x:(x0+x1)/2,y:(y0+y1)/2},Math.min(width/(x1-x0),height/(y1-y0),1.3),ms);
   }
   function detail(d) {
     selected=d.id;
@@ -204,22 +234,26 @@
     document.querySelectorAll('.module-item').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===d.group)));
   }
   function select(d) {
-    if(d.more){limits.set(d.parent,(limits.get(d.parent)||8)+8);refresh();fit();return;}
+    if(d.more){
+      const limit=limits.get(d.parent)||8;
+      limits.set(d.parent,limit+8);refresh();
+      followNode(nodes.some(n=>n.id===d.id)?d.id:childIds(d.parent)[limit]);
+      return;
+    }
     highlight=null;
-    if(d.expandable){if(expanded.has(d.id))expanded.delete(d.id);else expanded.add(d.id);refresh();fit();}
+    if(d.expandable){if(expanded.has(d.id))expanded.delete(d.id);else expanded.add(d.id);refresh();}
     else circles.selectAll('.node').classed('is-highlight',false);
     detail(d);
+    followNode(d.id);
   }
-  function focus(id,fromSearch=true) {
+  function focus(id,preview=false) {
     let d=records.get(id);
     while(d.parent){
       expanded.add(d.parent);
       if(!pinned.has(d.parent)) pinned.set(d.parent,new Set());
       pinned.get(d.parent).add(d.id);d=records.get(d.parent);
     }
-    highlight=fromSearch?id:null;refresh();detail(records.get(id));
-    const n=nodes.find(n=>n.id===id);
-    camera(n.x,n.y,Math.max(.95,Math.min(d3.zoomTransform(svg.node()).k,1.35)));
+    highlight=id;refresh();detail(records.get(id));followNode(id,preview);
   }
   function renderIndexes(){
     for(const id of childIds('root')){
@@ -269,7 +303,7 @@
         b.onmousedown=e=>e.preventDefault();b.onclick=()=>choose(i);
       });
       if(hit.length>matches.length)add(list,'div','共 '+fmt(hit.length)+' 条匹配，显示前 '+matches.length+' 条','search-empty');
-      mark();focus(matches[0].id);
+      mark();focus(matches[0].id,true);
     }
     input.oninput=e=>{
       close();matches=[];highlight=null;circles.selectAll('.node').classed('is-highlight',false);
@@ -299,7 +333,7 @@
     $('reset').onclick=()=>{clearSearch();expanded=new Set(['root']);pinned.clear();limits.clear();highlight=null;resetAnchors();refresh({clear:true});detail(records.get('root'));fit();};
     document.querySelector('.brand').onclick=e=>{e.preventDefault();$('reset').click();window.scrollTo(0,0);};
     $('fit').onclick=()=>fit();
-    for(const [id,k] of [['zoom-in',1.25],['zoom-out',.8]]) $(id).onclick=()=>svg.interrupt().transition().duration(duration(220)).call(zoom.scaleBy,k);
+    for(const [id,k] of [['zoom-in',1.25],['zoom-out',.8]]) $(id).onclick=()=>{stopFollowing();svg.transition().duration(duration(220)).call(zoom.scaleBy,k);};
     new ResizeObserver(()=>{const box=$('graph-stage').getBoundingClientRect();if(Math.abs(box.width-width)+Math.abs(box.height-height)>1){measure();resetAnchors();refresh();fit(0);}}).observe($('graph-stage'));
   }
   async function load(){
