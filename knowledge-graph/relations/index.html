@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09171b">
+  <title>知序 · 知识关系图谱</title>
+  <link rel="stylesheet" href="../style.css?v=illustrations-v1">
+  <link rel="stylesheet" href="../radial.css?v=1">
+  <link rel="stylesheet" href="./relations.css?v=1">
+  <script defer src="../vendor/d3.v7.min.js"></script>
+  <script defer src="../dial.js?v=1"></script>
+  <script defer src="../data/illustrations.js?v=1"></script>
+  <script defer src="./data.js?v=1"></script>
+  <script defer src="./app.js?v=1"></script>
+</head>
+<body class="relations-page">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="知序首页"><span class="brand-mark"><i></i></span><span>知序 <small>KNOWLEDGE ATLAS</small></span></a>
+      <nav class="top-nav" aria-label="页面导航">
+        <a href="../">知识图谱</a><a href="./" class="active" aria-current="page">关系辨析</a>
+        <a href="https://github.com/jingwen706904-coder/tjw" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+      </nav>
+      <div class="top-action"><span class="live-dot"></span>仓库资料对照</div>
+    </header>
+    <main class="dashboard relation-dashboard">
+      <aside class="relation-topics">
+        <div class="intro">
+          <h1>知识关系<br><em>辨析图谱</em></h1>
+          <p>从资料中追踪知识元的联系，也保留同名记录之间的差异。</p>
+        </div>
+        <p id="relation-counts"></p>
+        <nav id="topics" aria-label="辨析主题"></nav>
+        <section class="relation-legend" aria-label="关系图例">
+          <h2>图中连线</h2>
+          <div><i class="legend-line direct"></i>资料明确记载</div>
+          <div><i class="legend-line compare"></i>对照辨析</div>
+          <div><i class="legend-line pending"></i>待回查</div>
+          <div><i class="legend-line grouping"></i>主题归组</div>
+        </section>
+      </aside>
+
+      <section class="graph-card relation-card" aria-label="交互式知识关系图谱">
+        <div class="aurora aurora-one"></div><div class="aurora aurora-two"></div><div class="aurora aurora-three"></div>
+        <div class="graph-header">
+          <div><div class="graph-kicker"><span class="pulse-dot"></span> DESIGN HISTORY</div>
+          <h2 id="graph-title">关系总览</h2><p id="graph-caption">点击节点或连线，查看关系与证据</p></div>
+          <button id="reset" class="ghost-button" type="button">⟲ <span>重置视图</span></button>
+        </div>
+        <div class="graph-stage" id="graph-stage"><svg id="relation-graph" aria-label="知识关系画布" role="group"></svg></div>
+        <div class="graph-footer">
+          <span class="interaction-hint"><span>✥</span> 拖拽节点 <b>·</b> 滚轮缩放 <b>·</b> 拖动画布</span>
+          <div class="graph-tools"><button id="zoom-out" type="button" aria-label="缩小">−</button><span id="zoom-level">100%</span><button id="zoom-in" type="button" aria-label="放大">＋</button></div>
+        </div>
+        <button id="details-jump" type="button" class="mobile-illustration" hidden>查看详情 ↓</button>
+      </section>
+
+      <aside id="relation-inspector" class="relation-inspector" aria-label="关系详情">
+        <section id="relation-detail" class="detail-card" aria-live="polite"></section>
+        <section class="context-card relation-index">
+          <h2>可查看的连线</h2>
+          <div id="edge-list"></div>
+        </section>
+      </aside>
+    </main>
+    <footer class="page-footer"><span>知序 · 设计知识图谱</span><a href="../">浏览完整知识库 ↗</a></footer>
+  </div>
+</body>
+</html>
+

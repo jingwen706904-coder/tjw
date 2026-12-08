@@ -1,14 +1,16 @@
 (() => {
   'use strict';
   const COLORS = {
-    people:'#7872d7', org:'#8b79de', works:'#738edc', ideas:'#b17fd7',
-    events:'#da83b6', culture:'#a38ddb', texts:'#7fadd5', review:'#e397bc', root:'#dc79bc'
+    people:'#a7e6bd', org:'#8cd9ce', works:'#b8dfd7', ideas:'#e7b4ca',
+    events:'#ec97b6', culture:'#bccdab', texts:'#a9d8e6', review:'#e4afaf', root:'#a8f3cb'
   };
   const PAGE_SIZE = 8;
   const REPO = 'https://github.com/jingwen706904-coder/tjw';
   const $ = id => document.getElementById(id);
+  const curatedIds = new Set((window.atlasRelations?.topics || []).flatMap(topic => topic.nodes.map(([id]) => id)));
   const svg = d3.select('#graph');
   const viewport = svg.append('g').attr('class', 'viewport');
+  const dialLayer = viewport.append('g');
   const treeLayer = viewport.append('g');
   const relationLayer = viewport.append('g');
   const labelLayer = viewport.append('g');
@@ -63,11 +65,13 @@
     if (center < 0 || center > innerHeight) stage.scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   }
 
-  function color(id) { return COLORS[id] || '#a18ed8'; }
+  function color(id) { return COLORS[id] || '#bfded3'; }
   function circleFill(node) {
     if (node.depth < 2) return `url(#grad-${node.group})`;
-    if (node.kind === 'more' || node.depth >= 4) return '#fff';
-    return d3.interpolateRgb('#fff', color(node.group))(node.depth === 2 ? .13 : .38);
+    if (node.kind === 'more') return '#12272d';
+    const fill = d3.color(color(node.group));
+    fill.opacity = node.depth === 2 ? .14 : node.depth === 3 ? .28 : .11;
+    return fill.formatRgb();
   }
   function sourceUrl(path) { return path ? `${REPO}/blob/${data.commit}/${path.split('/').map(encodeURIComponent).join('/')}` : REPO; }
   function safeText(value) { return String(value ?? ''); }
@@ -139,7 +143,9 @@
       }
       n.fx = null; n.fy = null;
     });
-    const tree = treeLayer.selectAll('line').data(visible.treeLinks, d => `${d.source}-${d.target}`).join('line').attr('class', 'tree-line');
+    const roseModules = new Set(['ideas', 'events', 'review', 'texts']);
+    const tree = treeLayer.selectAll('line').data(visible.treeLinks, d => `${d.source.id ?? d.source}-${d.target.id ?? d.target}`).join('line')
+      .attr('class', d => d.source !== 'root' ? 'tree-line' : 'tree-line spoke' + (roseModules.has(d.target) ? ' rose-spoke' : ''));
     const cross = relationLayer.selectAll('line').data(relations, d => d.id).join('line').attr('class', 'semantic-line');
     const crossLabels = labelLayer.selectAll('text').data(relations.filter(r => r.predicate), d => d.id).join('text').attr('class','line-label').text(d => d.predicate);
     const selection = nodeLayer.selectAll('g.node').data(nodes, d => d.id).join(
@@ -167,11 +173,12 @@
     selection.select('circle.highlight-ring').attr('r', d => d.radius + 7);
     selection.select('circle.node-shadow').attr('r', d => d.radius + 9).attr('fill', d => color(d.group)).attr('opacity', d => d.kind === 'module' || d.id === 'root' ? .08 : .03);
     selection.select('circle.main-circle').attr('r', d => d.radius).attr('fill', circleFill)
-      .attr('stroke', d => d.radius < 35 ? color(d.group) : '#ffffffb3')
+      .attr('stroke', d => color(d.group))
       .attr('stroke-width', d => d.kind === 'more' || d.depth === 2 ? 3 : d.depth >= 4 ? 1.8 : 1.5)
       .attr('stroke-dasharray', d => d.depth >= 4 && d.kind !== 'more' ? '3.5 2.5' : null)
       .attr('filter', d => d.radius >= 35 ? 'url(#node-glow)' : null);
-    selection.select('circle.root-inner').attr('r',d=>d.id==='root'?39:0).attr('fill','#fff').attr('pointer-events','none');
+    selection.select('circle.root-inner').attr('r',d=>d.id==='root'?40:0).attr('fill','#102b2e')
+      .attr('stroke','#a1d9c4').attr('stroke-opacity',.5).attr('pointer-events','none');
     selection.each(segmentLines);
     selection.select('text.node-sub').attr('y', d => d.id === 'root' ? 25 : d.radius >= 35 ? 16 : d.radius >= 24 ? 14 : 12)
       .text(d => d.kind === 'more' ? '+' : countChildren(d.id) ? `${countChildren(d.id)} 项 ${expanded.has(d.id) ? '−' : '+'}` : '');
@@ -200,9 +207,9 @@
     const defs = svg.append('defs');
     for (const [key,value] of Object.entries(COLORS)) {
       const gradient = defs.append('radialGradient').attr('id',`grad-${key}`).attr('cx','30%').attr('cy','20%').attr('r','85%');
-      gradient.append('stop').attr('offset','0%').attr('stop-color',d3.color(value).brighter(.55));
-      gradient.append('stop').attr('offset','60%').attr('stop-color',value);
-      gradient.append('stop').attr('offset','100%').attr('stop-color',d3.color(value).darker(.36));
+      gradient.append('stop').attr('offset','0%').attr('stop-color',value).attr('stop-opacity',.38);
+      gradient.append('stop').attr('offset','72%').attr('stop-color',value).attr('stop-opacity',.2);
+      gradient.append('stop').attr('offset','100%').attr('stop-color',value).attr('stop-opacity',.11);
     }
     const filter=defs.append('filter').attr('id','node-glow').attr('x','-80%').attr('y','-80%').attr('width','260%').attr('height','260%');
     filter.append('feGaussianBlur').attr('in','SourceAlpha').attr('stdDeviation','7').attr('result','blur');
@@ -321,6 +328,12 @@
     if(node.evidence) appendText(box,'div',`原文线索：${node.evidence}`,'evidence');
     const links=document.createElement('div');links.className='detail-links';box.appendChild(links);
     if(node.source){const a=document.createElement('a');a.href=sourceUrl(node.source);a.target='_blank';a.rel='noopener noreferrer';a.textContent='查看 GitHub 来源 ↗';links.appendChild(a);}
+    if(curatedIds.has(node.id)){
+      const url = new URL($('relations-nav').href);
+      url.searchParams.set('node',node.id);
+      const link = appendText(links,'a','查看关系辨析 ↗');
+      link.href = url;
+    }
     if(node.expandable){const button=document.createElement('button');button.type='button';button.textContent=expanded.has(node.id)?'收起下级':'展开下级';button.addEventListener('click',()=>selectNode(node,true));links.appendChild(button);}
   }
   function selectNode(node, toggle) {
@@ -369,7 +382,12 @@
     document.addEventListener('click',e=>{if(!$('search-wrap').contains(e.target))hide();});
     document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus();input.select();}});
   }
-  function measure(){const rect=$('graph-stage').getBoundingClientRect();width=rect.width;height=rect.height;svg.attr('viewBox',`0 0 ${width} ${height}`);}
+  function measure(){
+    const rect=$('graph-stage').getBoundingClientRect();
+    width=rect.width;height=rect.height;
+    svg.attr('viewBox',`0 0 ${width} ${height}`);
+    drawAtlasDial(dialLayer, {x:width/2,y:height/2+10,radius:Math.min(width,height)*.409});
+  }
   function fitGraph(){if(!nodes.length)return;const pad=70, x0=d3.min(nodes,d=>d.x-d.radius)-pad,x1=d3.max(nodes,d=>d.x+d.radius)+pad,y0=d3.min(nodes,d=>d.y-d.radius)-pad,y1=d3.max(nodes,d=>d.y+d.radius)+pad;const k=Math.min(1.25,width/(x1-x0),height/(y1-y0));svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(width/2-k*(x0+x1)/2,height/2-k*(y0+y1)/2).scale(k));}
   function init(d){
     data=d;byId=new Map(d.nodes.map(n=>[n.id,n]));children=new Map();d.nodes.forEach(n=>{if(n.parent){if(!children.has(n.parent))children.set(n.parent,[]);children.get(n.parent).push(n.id);}});
@@ -378,6 +396,8 @@
     $('world-total').textContent='37 章';$('book-total').textContent=`${d.stats.book_cards} 卡`;$('paper-total').textContent=`${d.stats.papers} 篇`;
     $('sync-label').textContent='GitHub 资料快照';$('snapshot-info').textContent=`资料版本 ${d.commit.slice(0,7)} · 来源 ${d.source_commit.slice(0,7)}`;
     renderModuleList();setupSearch();update();
+    const requestedId=new URLSearchParams(location.search).get('node');
+    if (byId.has(requestedId)) focusNode(requestedId);
     $('reset').addEventListener('click',()=>{releaseCamera();expanded=new Set(['root']);limits=new Map();required=new Map();highlighted=null;selected='root';$('search').value='';$('search-results').hidden=true;positionCache.clear();update();svg.transition().duration(650).call(zoom.transform,d3.zoomIdentity);showDetail(byId.get('root'));});
     for(const [control,factor] of [['zoom-in',1.25],['zoom-out',.8]]) {
       $(control).addEventListener('click',()=>{releaseCamera();svg.transition().duration(250).call(zoom.scaleBy,factor);});

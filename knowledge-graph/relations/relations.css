@@ -1,0 +1,90 @@
+.relations-page .topbar { gap: 24px; }
+.relation-dashboard { grid-template-columns: minmax(153px, .75fr) minmax(390px, 3.9fr) minmax(235px, 1.12fr); padding: 28px 3.2% 20px; }
+.relation-topics { min-width: 0; }
+.relation-topics .intro { padding: 8px 0 15px; }
+.relation-topics .intro h1 { font-size: clamp(24px, 2.4vw, 36px); margin: 0 0 13px; letter-spacing: -.075em; }
+#relation-counts { color: #b6d2c8; font: 11px/1.6 var(--mono); padding: 12px 0; margin: 5px 0 15px; border-block: 1px solid var(--line); }
+#topics { display: grid; }
+.topic-button, .edge-button {
+  background: none; color: var(--ink); text-align: left; width: 100%; border: 0;
+  border-bottom: 1px solid #2a4346; padding: 11px 8px; line-height: 1.5; font-size: 12px;
+}
+.topic-button[aria-pressed=true], .topic-button:hover, .edge-button:hover, .edge-button[aria-current=true] { background: #203d40; color: var(--mint); }
+.topic-button[aria-pressed=true] { box-shadow: inset 2px 0 var(--mint); }
+.relation-legend { margin-top: 26px; padding: 12px; border: 1px solid var(--line); }
+.relation-legend h2, .relation-index h2 { font-size: 13px; margin: 0 0 10px; }
+.relation-legend div { display: flex; align-items: center; gap: 9px; color: #c1d5ce; font-size: 11px; margin-top: 8px; }
+.legend-line { display: inline-block; width: 20px; border-top: 2px solid var(--mint); flex: none; }
+.legend-line.compare { border-color: var(--pink); }
+.legend-line.pending { border-color: #efc780; border-top-style: dashed; }
+.legend-line.grouping { border-color: #779b9a; border-top-width: 1px; }
+.relation-card { min-height: 665px; height: calc(100dvh - 132px); max-height: 990px; }
+.relation-card .graph-stage::before { opacity: .8; }
+.rel-group { stroke: #aad1c6; stroke-width: .8; opacity: .42; pointer-events: none; }
+.rel-group.is-hub { stroke: #c2f2d5; stroke-width: 2; opacity: .65; }
+.relation-edge { cursor: pointer; outline: none; transition: opacity .16s ease; }
+.rel-wire { fill: none; stroke: var(--mint); stroke-width: 1.3; opacity: .77; }
+.relation-edge.compare .rel-wire { stroke: var(--pink); stroke-width: 1.7; }
+.relation-edge.pending .rel-wire { stroke: #efc780; stroke-dasharray: 4 3; }
+.relation-edge.is-selected .rel-wire, .relation-edge:focus-visible .rel-wire, .relation-edge:hover .rel-wire { opacity: 1; stroke-width: 3; }
+.rel-hit { fill: none; stroke: transparent; stroke-width: 15; }
+.rel-node { cursor: pointer; outline: none; transition: opacity .16s ease; }
+.rel-node .bubble { fill: #b0ecdb3a; stroke: #c9efdc9e; stroke-width: 1; }
+.rel-node.topic .bubble { fill: #2b5958e0; stroke: #b4eace; stroke-width: 1.3; }
+.rel-node.hub .bubble { fill: #092421; stroke: #a7efce; stroke-width: 1.5; }
+.rel-node.artifact .bubble { fill: #e6a8c34a; stroke: #e8b3c4b8; }
+.rel-node:hover .bubble, .rel-node:focus-visible .bubble, .rel-node.is-selected .bubble { stroke: #fff3ef; stroke-width: 2.5; }
+.rel-node.is-selected .bubble { fill: #27504d; }
+.relation-edge.is-dim { opacity: .2; }
+.rel-node.is-dim { opacity: .32; }
+.rel-label {
+  pointer-events: none; text-anchor: middle; dominant-baseline: central; font-size: 11px; font-weight: 600;
+  fill: #edfff4; paint-order: stroke; stroke: #082124; stroke-width: 3px; stroke-linejoin: round;
+}
+.rel-label.external { font-size: 10px; font-weight: 500; }
+.relation-inspector { min-width: 0; }
+.relation-inspector .detail-card { min-height: 0; padding: 16px; }
+#relation-detail h2 { font-size: 18px; line-height: 1.4; margin: 6px 0 10px; overflow-wrap: anywhere; }
+#relation-detail h3 { font-size: 11px; color: var(--mint); margin: 13px 0 3px; }
+#relation-detail p { color: #c1d7d0; font-size: 12px; line-height: 1.7; margin: 0; }
+#relation-detail .relation-endpoints { margin-top: 8px; }
+.relation-endpoints { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; }
+.endpoint, .inspector-link { color: var(--mint); border: 1px solid var(--line); background: #142e31; padding: 5px 7px; font-size: 11px; border-radius: 2px; }
+.endpoint:hover, .inspector-link:hover { background: #29494b; }
+.relation-state { font-size: 10px; color: var(--mint); }
+.relation-state.compare { color: var(--pink); }
+.relation-state.pending { color: #efc780; }
+.relation-index { padding: 14px; }
+#edge-list { max-height: 38vh; overflow: auto; }
+.edge-button { padding: 7px 4px; display: flex; gap: 7px; align-items: center; font-size: 11px; }
+.edge-button .legend-line { width: 12px; }
+.edge-button strong, .edge-button small { display: block; }
+.edge-button small { color: var(--muted); font-size: 10px; margin-top: 2px; }
+.relation-sources { display: grid; gap: 6px; margin: 7px 0 0; }
+.relation-sources a { color: var(--mint); font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.relation-figure { margin: 13px 0; }
+.relation-figure img { display: block; width: 100%; max-height: 140px; object-fit: contain; background: #091b20; border: 1px solid var(--line); }
+.relation-figure figcaption { color: var(--muted); font-size: 11px; margin: 6px 0; }
+@media (max-width: 1050px) {
+  .relation-dashboard { grid-template-columns: minmax(140px, .75fr) minmax(0, 3fr); gap: 14px; }
+  .relation-inspector { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .relation-card { min-height: 570px; height: 72vh; }
+}
+@media (max-width: 680px) {
+  .relations-page .topbar { gap: 10px; }
+  .relation-dashboard { display: flex; }
+  .relation-topics .intro h1 { font-size: 23px; margin-bottom: 6px; }
+  .relation-topics .intro h1 br { display: none; }
+  .relation-topics .intro h1 em { margin-left: .3em; }
+  .relation-topics .intro { padding: 0; }
+  #relation-counts { margin: 8px 0; padding: 6px 0; }
+  #topics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 8px; }
+  .topic-button { padding: 6px; font-size: 11px; }
+  .relation-legend { display: flex; flex-wrap: wrap; gap: 4px 11px; padding: 7px; margin-top: 10px; }
+  .relation-legend h2 { display: none; }
+  .relation-legend div { margin: 0; }
+  .relation-card { min-height: 465px; height: 68svh; }
+  .relation-inspector { display: block; }
+  .rel-label { font-size: 10px; }
+}
+

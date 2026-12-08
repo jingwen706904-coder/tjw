@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f4fc">
+  <meta name="theme-color" content="#09171b">
   <title>知序 · 我的知识图谱</title>
   <link rel="stylesheet" href="./style.css?v=illustrations-v1">
+  <link rel="stylesheet" href="./radial.css?v=1">
   <script defer src="./vendor/d3.v7.min.js"></script>
+  <script defer src="./dial.js?v=1"></script>
   <script defer src="./data/illustrations.js?v=1"></script>
-  <script defer src="./app.js?v=illustrations-v1"></script>
+  <script defer src="./relations/data.js?v=1"></script>
+  <script defer src="./app.js?v=radial-v1"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -20,7 +23,7 @@
         <kbd>⌘ K</kbd>
         <div id="search-results" class="search-results" role="listbox" aria-label="搜索结果" hidden></div>
       </div>
-      <nav class="top-nav" aria-label="页面导航"><a class="active" href="#atlas">知识图谱</a><a href="https://github.com/jingwen706904-coder/tjw" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span>↗</span></a></nav>
+      <nav class="top-nav" aria-label="页面导航"><a class="active" href="#atlas" aria-current="page">知识图谱</a><a id="relations-nav" href="./relations/">关系辨析</a><a href="https://github.com/jingwen706904-coder/tjw" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></nav>
       <div class="top-action"><span class="live-dot"></span><span id="sync-label">正在连接知识库</span></div>
     </header>
 
@@ -34,7 +37,7 @@
           <div class="summary-grid"><div><strong id="unit-count">—</strong><span>跨来源待核组</span></div><div><strong id="relation-count">—</strong><span>类型待裁决</span></div></div>
         </section>
         <section class="legend-section"><div class="section-label"><span>探索入口</span><small>8 个模块</small></div><div id="module-list" class="module-list"></div></section>
-        <div class="left-foot"><span class="tiny-star">✺</span><span>知识并非孤岛<br><small>每一个节点，都有它的来处</small></span></div>
+        <div class="left-foot"><span class="tiny-star">✺</span><a href="./relations/">查看关系辨析图谱 ↗<br><small>逐条对照相关知识元及原文证据</small></a></div>
       </aside>
 
       <section class="graph-card" aria-label="可交互知识图谱">
@@ -48,7 +51,7 @@
         <div class="right-title"><div><span class="card-kicker">当前视图</span><h2>探索详情</h2></div><span class="right-sparkle">✳</span></div>
         <div id="detail-panel" class="detail-card"><div class="detail-empty"><div class="empty-orbit"><span>✦</span></div><h3>从一个节点开始</h3><p>点击图中的圆点，查看它的内容、来源与相关线索。</p></div></div>
         <section class="context-card"><div class="section-label"><span>资料来源</span><small>本次索引</small></div><div class="source-row"><span class="source-icon lavender">▤</span><div><strong>世界设计史</strong><small>37 章 · 逐节精读</small></div><b id="world-total">—</b></div><div class="source-row"><span class="source-icon peach">◈</span><div><strong>装饰艺术运动</strong><small>2012 书籍知识卡</small></div><b id="book-total">—</b></div><div class="source-row"><span class="source-icon blue">☷</span><div><strong>设计史论文</strong><small>16 篇 · 候选待审</small></div><b id="paper-total">—</b></div></section>
-        <div class="reading-note"><span>✧</span><p><strong>关于图中的连线</strong><br>细线表示浏览层级；虚线是原资料中的关系线索。同名记录仍需核对。</p></div>
+        <div class="reading-note"><span>✧</span><p><strong>关于图中的连线</strong><br>实线表示浏览层级，粉色虚线表示原资料中的候选关系。</p></div>
       </aside>
     </main>
     <footer class="page-footer"><span>知序 · 你的设计知识地图</span><span id="snapshot-info">来源版本载入中</span><a href="https://github.com/jingwen706904-coder/tjw" target="_blank" rel="noopener noreferrer">查看 GitHub ↗</a></footer>
